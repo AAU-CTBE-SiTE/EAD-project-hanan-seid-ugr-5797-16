@@ -4,3 +4,9 @@ node_modules/
 dist/
 .idea/
 *.iml
+
+oracleJdk-27/
+
+# Maven build output
+target/
+**/target/
