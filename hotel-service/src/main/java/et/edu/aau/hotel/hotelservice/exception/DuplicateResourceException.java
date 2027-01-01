@@ -1,0 +1,7 @@
+package et.edu.aau.hotel.hotelservice.exception;
+
+public class DuplicateResourceException extends RuntimeException {
+    public DuplicateResourceException(String message) {
+        super(message);
+    }
+}

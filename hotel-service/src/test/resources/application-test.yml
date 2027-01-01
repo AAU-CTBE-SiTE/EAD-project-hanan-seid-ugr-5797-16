@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: hotel-service
+  config:
+    import: ""
+  cloud:
+    config:
+      enabled: false
+      fail-fast: false
+      import-check:
+        enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+eureka:
+  client:
+    enabled: false
+
+security:
+  jwt:
+    # Test-only dummy key (NOT used in production or staging)
+    secret: dGVzdC1vbmx5LWp3dC1zZWNyZXQta2V5LWF0LWxlYXN0LTMyLWJ5dGVzIQ==
+    issuer: auth-user-service
+  internal:
+    # Test-only dummy internal service key
+    api-key: test-internal-service-key-only

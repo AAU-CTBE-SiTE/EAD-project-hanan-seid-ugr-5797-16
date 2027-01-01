@@ -74,6 +74,40 @@ services:
       test: ["CMD", "wget", "-qO-", "http://localhost:8081/actuator/health"]
       interval: 10s
       retries: 20
+  hotel-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${HOTEL_DB_NAME}
+      POSTGRES_USER: ${HOTEL_DB_USER}
+      POSTGRES_PASSWORD: ${HOTEL_DB_PASSWORD}
+    volumes:
+      - hotel_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${HOTEL_DB_USER} -d ${HOTEL_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  hotel-service:
+    build:
+      context: .
+      dockerfile: hotel-service/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      CONFIG_SERVER_URL: http://config-server:8888
+      HOTEL_DB_NAME: ${HOTEL_DB_NAME}
+      HOTEL_DB_USER: ${HOTEL_DB_USER}
+      HOTEL_DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+    depends_on:
+      config-server: { condition: service_healthy }
+      discovery-server: { condition: service_healthy }
+      hotel-db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      retries: 20
 
 volumes:
   auth_db_data:
+  hotel_db_data:
